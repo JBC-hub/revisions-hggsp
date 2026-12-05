@@ -1,4 +1,4 @@
-const C='hggsp-v6';
+const C='hggsp-v7';
 const FILES=['./','./index.html','./manifest.webmanifest','./img/drake1.webp','./img/drake2.webp','./img/drake3.webp','./img/drake4.webp','./img/egg.webp','./icon-192.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});

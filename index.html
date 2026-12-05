@@ -1413,7 +1413,7 @@ t2otc:[{n:'Le Colosse militaro-industriel',l:'Usines d’armes et généraux mar
 const ERRB={n:'Le Miroir des erreurs',l:'Il se nourrit de tes cartes ratées : le battre, c’est les retravailler.',dmg:1,w:null,c:'#9b6fd6',m:{b:'squid',c1:'#9b6fd6',c2:'#e8dcff',eyes:3,prop:'question',pc:'#7b4fc4'}};
 const WL={date:'les dates',notion:'les notions',vocab:'le vocabulaire',quiz:'les questions de cours'};
 const ARB={t1a1:'athenes',t1a2:'chili',t2a2:'port',t2otc:'usa'};
-Object.keys(ENS).forEach(ch=>ENS[ch].forEach((e,i)=>{if(!(ch==='t2otc'&&i===3))e.img=ch+'-'+(i+1)}));
+Object.keys(ENS).forEach(ch=>ENS[ch].forEach((e,i)=>{e.img=ch+'-'+(i+1)}));ERRB.img='miroir';
 const enSVG=e=>e.img?`<img class="foeimg" src="img/foe/${e.img}.webp" alt="">`:`<svg viewBox="0 0 200 200" class="foeimg" aria-hidden="true">${e.art!=null?FOE[e.art]:monster(e.m)}</svg>`;
 const nBeat=()=>Object.values(S.beat).reduce((a,b)=>a+b,0),nEn=()=>Object.values(ENS).reduce((a,l)=>a+l.length,0);
 function weakCards(){const ko=new Set(S.hist.filter(e=>e.m==='c'&&!e.ok).map(e=>e.id));return CARDS.filter(c=>ko.has(c.id)&&(S.box[c.id]||0)<MASTER)}
@@ -1682,10 +1682,10 @@ const chs=document.getElementById('chs');chs.innerHTML=CHORD.map(k=>[k,CHS[k]]).
 const sub=()=>{document.getElementById('chsub').textContent=S.ch==='all'?'Tous les chapitres':CHS[S.ch]};sub();
 chs.onchange=()=>{S.ch=chs.value;sub();F={p:'all',c:'all'};QP=[];QPch=null;save();stats();go(CURV)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const BUILD='20261205181900';
+const BUILD='20261205182218';
 function checkUpd(){fetch('./index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!document.getElementById('upd')){const d=document.createElement('div');d.id='upd';d.innerHTML='<span>Nouvelle version disponible</span><button>Mettre à jour</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});setTimeout(checkUpd,3000);
-['byzance','sultan','steppe','mer','bataille','carte','foule','memorial','kremlin','mur','tchernobyl','guerre','monde','pipeline','turquie','langues','tech','parlement','chili','oeillets','vote'].forEach(k=>{SC[k]=`<image href="img/sc/${k}.webp" x="0" y="0" width="320" height="150" preserveAspectRatio="xMidYMid slice"/>`});
+['byzance','sultan','steppe','mer','bataille','carte','foule','memorial','kremlin','mur','tchernobyl','guerre','monde','pipeline','turquie','langues','tech','parlement','chili','oeillets','vote','port','athenes','usa'].forEach(k=>{SC[k]=`<image href="img/sc/${k}.webp" x="0" y="0" width="320" height="150" preserveAspectRatio="xMidYMid slice"/>`});
 ['Référendum','Plébiscite','Suffrage censitaire','Suffrage universel masculin','Premier suffrage universel masculin (élection de la Convention)','Suffrage universel masculin durable en France','Droit de vote des femmes en France'].forEach(t=>SCOV[t]='vote');
 skin();stats();go('dragon');if(!S.guided)guide(0);
 }
