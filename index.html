@@ -942,6 +942,9 @@ const SHOP=[
 {id:'bg-nuit',slot:'bg',name:'Nuit étoilée',price:250},
 {id:'bg-steppe',slot:'bg',name:'Steppe enneigée',price:300},
 {id:'bg-istanbul',slot:'bg',name:'Couchant sur Istanbul',price:500},
+{id:'bg-biblio',slot:'bg',name:'Bibliothèque ancienne',price:600},
+{id:'bg-aurore',slot:'bg',name:'Aurore boréale',price:800},
+{id:'bg-volcan',slot:'bg',name:'Volcan',price:1000},
 {id:'potion',slot:'use',name:'Potion de cristal',desc:'+1 cœur en combat',price:80},
 {id:'recharge',slot:'use',name:'Éclat de recharge',desc:'Recharge une compétence',price:120}
 ];
@@ -1050,6 +1053,8 @@ function stats(){
   hud();
 }
 function bgSVG(b){
+  if(/^bg-(cristal|prairie|nuit|steppe|istanbul|biblio|aurore|volcan)$/.test(b||''))return `<image href="img/bg/${b}.webp" x="0" y="0" width="320" height="260" preserveAspectRatio="xMidYMid slice"/>`;
+  if(!b)return bgSVG('bg-prairie');
   if(b==='bg-cristal')return `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22184e"/><stop offset=".55" stop-color="#6a42a8"/><stop offset="1" stop-color="#f09ac0"/></linearGradient></defs><rect width="320" height="260" fill="url(#sk)"/>${STARS.map(([x,y],i)=>`<circle cx="${x}" cy="${y*.8}" r="${i%3?1.2:2}" fill="#fff" opacity=".7"/>`).join('')}<circle cx="70" cy="58" r="18" fill="#ffe7f3" opacity=".9"/><circle cx="62" cy="52" r="5" fill="#f4cde3"/><path d="M0 170L40 120 70 150 110 96 150 150 190 110 230 150 270 100 320 150V260H0z" fill="#3f2a78"/><path d="M0 196L50 160 90 186 140 150 190 186 240 156 290 184 320 170V260H0z" fill="#2a1d57"/><path d="M0 214Q160 200 320 214V260H0z" fill="#1c1440"/><ellipse cx="160" cy="232" rx="120" ry="16" fill="#7ef9ff" opacity=".12"/>${[[18,222,1.2],[290,226,1],[58,236,.7],[256,240,.8]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0L-10-34 0-58 10-34Z" fill="#9b6fd6"/><path d="M0 0L0-58 10-34Z" fill="#c9a8f2"/><path d="M-12 2L-26-24-18-38-6-20Z" fill="#7c4fc4"/><path d="M12 2L24-20 32-14 20 4Z" fill="#b48ae6"/></g>`).join('')}${[[120,60],[200,80],[250,40],[150,120],[40,150]].map(([x,y])=>`<path d="M${x} ${y-5}L${x+1.5} ${y-1.5} ${x+5} ${y} ${x+1.5} ${y+1.5} ${x} ${y+5} ${x-1.5} ${y+1.5} ${x-5} ${y} ${x-1.5} ${y-1.5}Z" fill="#fff" opacity=".8"/>`).join('')}`;
   if(b==='bg-nuit')return `<rect width="320" height="260" fill="#151b44"/>${STARS.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".85"/>`).join('')}<circle cx="262" cy="52" r="20" fill="#ffeeb0"/><circle cx="272" cy="46" r="18" fill="#151b44"/><path d="M0 212Q90 190 170 208T320 204V260H0z" fill="#263269"/>`;
   if(b==='bg-steppe')return `<rect width="320" height="260" fill="#dbeeff"/><path d="M0 170L50 120 90 160 140 105 200 165 250 125 320 170V260H0z" fill="#b9cde9"/><path d="M0 214Q120 196 320 212V260H0z" fill="#f7fbff"/>${STARS.map(([x,y])=>`<circle cx="${x}" cy="${y+40}" r="2" fill="#fff"/>`).join('')}`;
@@ -1440,9 +1445,8 @@ function drawB(){
   const s=stageOf(S.xp),e=B.e,q=B.q;
   if(B.hp<=0||B.me<=0){focus(false);return endB()}
   focus(true,e.n,combats);
-  const sc=B.ch==='t2a1'?null:SC[B.err?'monde':ARB[B.ch]];
-  const ab=B.ch==='t2a1'?(B.i===7||B.i===4?'bg-nuit':B.i>=5?'bg-steppe':'bg-istanbul'):null;
-  app.innerHTML=`<div class="arena" id="ar">${sc?`<svg class="abg" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc}</svg>`:`<svg class="abg" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bgSVG(B.err?'bg-cristal':ab)}</svg>`}
+  const AR={t1a1:'athenes',t1a2:'dictature',t2a2:'port',t2otc:'usa'},ak=B.err?'miroir':B.ch==='t2a1'?['ottoman','ottoman','ottoman','ottoman','ottoman','froide','russie','froide'][B.i]:AR[B.ch];
+  app.innerHTML=`<div class="arena" id="ar"><img class="abg" src="img/bg/ar-${ak}.webp" alt="" style="object-fit:cover">
    <div class="side me" id="me">${s?creature(s,'flipx'):`<svg viewBox="100 110 120 130" class="eggmini">${EGG(0)}</svg>`}</div>
    <div class="side foe" id="foe">${enSVG(e)}</div>
   </div>
@@ -1678,7 +1682,7 @@ const chs=document.getElementById('chs');chs.innerHTML=CHORD.map(k=>[k,CHS[k]]).
 const sub=()=>{document.getElementById('chsub').textContent=S.ch==='all'?'Tous les chapitres':CHS[S.ch]};sub();
 chs.onchange=()=>{S.ch=chs.value;sub();F={p:'all',c:'all'};QP=[];QPch=null;save();stats();go(CURV)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const BUILD='20261205181223';
+const BUILD='20261205181900';
 function checkUpd(){fetch('./index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!document.getElementById('upd')){const d=document.createElement('div');d.id='upd';d.innerHTML='<span>Nouvelle version disponible</span><button>Mettre à jour</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});setTimeout(checkUpd,3000);
 ['byzance','sultan','steppe','mer','bataille','carte','foule','memorial','kremlin','mur','tchernobyl','guerre','monde','pipeline','turquie','langues','tech','parlement','chili','oeillets','vote'].forEach(k=>{SC[k]=`<image href="img/sc/${k}.webp" x="0" y="0" width="320" height="150" preserveAspectRatio="xMidYMid slice"/>`});
