@@ -25,7 +25,7 @@
 body[data-skin=light]{color-scheme:light}body[data-skin=dark]{color-scheme:dark}
 body[data-skin=color]{color-scheme:light;--bg:#fff7fd;--ink:#2a0f45;--mut:#7a5a95;--line:#f1d9fb;--card:#ffffff;--co:#7b2ff7;--tu:#00a88f;--re:#ff4d6d;--gd:#e08e00;--onco:#fff;--hd:linear-gradient(120deg,#7b2ff7,#ff4d6d 60%,#ffb703);--po:#00a88f;--pr:#ff4d6d;--pg:#7b2ff7}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
 button:focus-visible,select:focus-visible,input:focus-visible,.ev:focus-visible{outline:3px solid var(--tu);outline-offset:2px}
@@ -37,11 +37,37 @@ select,input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;bord
 <body>
 
 <style>
-header{background:var(--hd);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 0}
-header h1{font-size:clamp(24px,6vw,34px)}
-header p{margin:2px 0 10px;opacity:.88;font-size:15px}
-.hud{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;padding-bottom:14px}
-.hud b{font-size:16px}
+header{background:var(--hd);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;align-items:center;gap:10px}
+.top select{flex:0 1 auto;max-width:52%;min-height:36px;font-size:15px;font-weight:600;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);padding:4px 8px;text-overflow:ellipsis}
+.top select option{color:#111;background:#fff}
+.hud{display:flex;gap:12px;align-items:center;font-size:14px;margin-left:auto;white-space:nowrap}
+.hud b{font-size:15px}
+.gl{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:6px;color:rgba(255,255,255,.88)}
+.gl .gb{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.gl .gb i{display:block;height:100%;background:#ffd34d;transition:width .4s}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-around;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mut);font-size:11.5px;font-weight:600;padding:4px 0;min-height:50px;max-width:120px}
+.bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bnav button[aria-selected=true]{color:var(--tu);background:none}.bnav button[aria-selected=true] svg{stroke-width:2.3}
+#subnav{display:flex;gap:4px;margin:12px 0 6px;background:var(--card);border-radius:12px;padding:4px}#subnav:empty{display:none}
+#subnav button{flex:1;border:0;background:none;min-height:36px;font-weight:600;font-size:14px;color:var(--mut);padding:4px}
+#subnav button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#stats:empty{display:none}
+#fbar{display:none;align-items:center;gap:10px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:6px}
+#fbar button{min-height:40px;width:40px;padding:0;border-radius:50%;font-size:18px;background:var(--card);border:0}
+#fbar b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.focus header,body.focus .bnav,body.focus #subw{display:none}
+body.focus #fbar{display:flex}
+body.focus #app{display:flex;flex-direction:column;min-height:calc(100dvh - 56px - env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+body.focus #app>.opts{margin-top:auto;padding-top:12px}
+body.focus #app>.fend{margin-top:auto}
+body.focus .arena{aspect-ratio:auto;height:min(28vh,200px)}
+body.focus .q{font-size:clamp(18px,4.6vw,23px);margin:6px 0 4px}
+body.focus .acts{margin:4px 0 6px;flex-wrap:nowrap;overflow-x:auto}body.focus .skb{flex:none}
+.filt{margin:4px 0 10px}.filt summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--co);min-height:36px;display:flex;align-items:center;gap:6px}
+.filt .bar{margin:4px 0 0}
+.intro{text-align:center;padding:18px 0}.intro .big{display:block}.intro p{color:var(--mut);margin:6px 0 16px}
 .goal{flex:1 1 160px;display:flex;gap:8px;align-items:center}
 .goal .gb{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.3);overflow:hidden}
 .goal .gb i{display:block;height:100%;background:#ffd34d;transition:width .4s}
@@ -59,30 +85,25 @@ nav button[aria-selected=true]{background:var(--tu);color:#fff}
 </style>
 <div id="toast" aria-live="polite"></div>
 <header>
-  <div class="wrap">
-    <h1>Révisions HGGSP</h1>
-    <p id="chsub">Analyser les dynamiques des puissances internationales</p>
+  <div class="wrap top">
+    <h1 class="sr">Révisions HGGSP</h1><p id="chsub" class="sr"></p>
+    <select id="chs" aria-label="Chapitre"></select>
     <div class="hud" id="hud"></div>
   </div>
-  <div class="tiles"></div>
+  <div class="wrap gl" id="gl"></div>
 </header>
-<div class="wrap">
-  <nav role="tablist" id="tabs">
-    <button data-v="dragon" aria-selected="true">Mon dragon</button>
-    <button data-v="combats" aria-selected="false">Combats</button>
-    <button data-v="cartes" aria-selected="false">Cartes</button>
-    <button data-v="quiz" aria-selected="false">Quiz</button>
-    <button data-v="frise" aria-selected="false">Frise</button>
-    <button data-v="objectifs" aria-selected="false">Objectifs</button>
-    <button data-v="methode" aria-selected="false">Méthode</button>
-    <button data-v="historique" aria-selected="false">Historique</button>
-  </nav>
-  <div class="chbar"><label for="chs">Chapitre</label><select id="chs"></select></div>
-  <div class="stats" id="stats"></div>
-</div>
+<div id="fbar" class="wrap"><button id="fx" aria-label="Quitter">✕</button><b id="fl1"></b></div>
+<div class="wrap" id="subw"><div id="subnav" role="tablist"></div><div class="stats" id="stats"></div></div>
+<nav id="tabs" class="bnav" aria-label="Menu">
+  <button data-v="dragon"><svg viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3 0-6 1-9z"/></svg>Dragon</button>
+  <button data-v="combats"><svg viewBox="0 0 24 24"><path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M7 14l-3 3 3 3 3-3M17 14l3 3-3 3-3-3"/></svg>Combats</button>
+  <button data-v="reviser"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg>Réviser</button>
+  <button data-v="methode"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>Méthode</button>
+  <button data-v="suivi"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg>Suivi</button>
+</nav>
 
 <style>
-main{padding-bottom:56px}
+main{padding-top:10px;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .flip{position:relative;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;cursor:pointer;box-shadow:0 10px 0 -4px var(--line)}
 .pic{height:150px;display:grid;place-items:center;color:#fff;position:relative;background:var(--pc)}
@@ -242,10 +263,9 @@ body[data-skin=color] .pri{color:#fff}
 .loot{background:var(--card);border-left:4px solid var(--gd);padding:8px 12px;border-radius:0 10px 10px 0;margin:4px 0 0}
 .bars .fr small{display:block}
 </style>
-<div class="wrap" id="helpw"></div>
 <style>
 textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;margin-top:8px;word-break:break-all}
-.qhelp{min-height:32px;width:32px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:700;margin-left:auto}
+.qhelp{min-height:32px;width:32px;flex:none;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:700;margin-left:auto}
 .hlp{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px}.hlp summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600;color:var(--co);font-size:14px}.hlp p{margin:0 0 10px;font-size:14px}
 .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;margin:12px 0 4px}.lab span{color:var(--mut);font-weight:500}
 .prog.alt i{background:var(--co)}
@@ -1089,8 +1109,9 @@ function award(n,why){
 }
 function hud(){
   const x=S.xpDay[today()]||0,l=lvlOf(S.xp);
-  document.getElementById('hud').innerHTML=`<span><b>Niv. ${l}</b></span><span><b>${S.xp}</b> XP</span><span><span class="coin"></span><b>${S.gold}</b></span><span><b>${streak()}</b> j d'affilée</span><span class="goal"><span>Objectif ${Math.min(x,GOAL)}/${GOAL} XP</span><span class="gb"><i style="width:${Math.min(100,x/GOAL*100)}%"></i></span></span><button class="qhelp" id="qh" aria-label="Guide de l'appli">?</button>`;
-  document.getElementById('qh').onclick=()=>guide(0);
+  document.getElementById('hud').innerHTML=`<span><b>Niv. ${l}</b></span><span><span class="coin"></span><b>${S.gold}</b></span><span><b>${streak()}</b> j</span><button class="qhelp" id="qh" aria-label="Aide">?</button>`;
+  document.getElementById('gl').innerHTML=`<span>Objectif du jour</span><span class="gb"><i style="width:${Math.min(100,x/GOAL*100)}%"></i></span><span>${Math.min(x,GOAL)}/${GOAL} XP · ${S.xp} XP au total</span>`;
+  document.getElementById('qh').onclick=()=>helpSheet();
 }
 let DV='profil';
 function mission(){
@@ -1144,21 +1165,27 @@ function shopItem(it){const own=S.owned.includes(it.id),worn=S.wear[it.slot]===i
 /* ---- Aide ---- */
 const HELP={
 dragon:"Ton dragon grandit avec tes XP. <b>Profil</b> : son niveau, sa forme et ta mission du jour. <b>Talents</b> : dépense les points gagnés à chaque niveau. <b>Badges</b> : tes trophées. <b>Boutique</b> : objets, couleurs et décors.",
-combats:"Chaque bonne réponse attaque l'adversaire, chaque erreur te coûte des cœurs. <b>Critique</b> : réponds vite. <b>Combo</b> : 3 bonnes réponses d'affilée. <b>Faiblesse</b> : le type de question que l'adversaire craint. Les compétences et objets sont en bas de l'écran de combat. Le <b>Miroir des erreurs</b> te fait retravailler tes cartes ratées.",
+combats:"Chaque bonne réponse attaque l'adversaire, chaque erreur te coûte des cœurs. <b>Critique</b> : réponds vite. <b>Combo</b> : 3 bonnes réponses d'affilée. <b>Faiblesse</b> : le type de question que l'adversaire craint. Les compétences et objets sont juste sous les barres de vie. Le <b>Miroir des erreurs</b> te fait retravailler tes cartes ratées.",
 cartes:"Lis la carte, réponds dans ta tête, puis touche « Voir la réponse ». Sois honnête : <b>Je savais</b> fait monter la carte d'un niveau, <b>À revoir</b> la remet à zéro. Une carte est <b>maîtrisée</b> après 2 « Je savais » de suite. « En savoir plus » donne des détails et une anecdote.",
 quiz:"10 questions au hasard sur le chapitre choisi : questions de cours, définitions et dates. L'explication s'affiche après chaque réponse. 8/10 ou plus rapporte un bonus.",
 frise:"Fais glisser les 5 événements pour les ranger du plus ancien (en haut) au plus récent (en bas), puis touche « Vérifier ».",
 objectifs:"La fiche objectifs de ton prof. Coche « Je sais » ou « À revoir » pour chaque point : c'est ta liste de révision.",
 methode:"<b>Fiches</b> : la méthode de la dissertation et de l'étude critique de documents. <b>Plan express</b> : entraîne-toi à construire un plan. <b>Vrai ou faux</b> : les règles de méthode. <b>Barème</b> : note toi-même ta copie avec la grille de ton prof.",
 historique:"Ton activité jour par jour, tes derniers quiz et les cartes que tu rates le plus. En bas : <b>sauvegarde ta progression</b> avec un code, pour ne jamais la perdre."};
-function helpBox(v){const z=document.getElementById('helpw');if(!z)return;z.innerHTML=HELP[v]?`<details class="hlp"><summary>Comment ça marche ?</summary><p>${HELP[v]}</p></details>`:''}
+function helpBox(){}
+const VN={dragon:'Mon dragon',combats:'Combats',cartes:'Cartes',quiz:'Quiz',frise:'Frise',objectifs:'Objectifs',methode:'Méthode',historique:'Historique'};
+function helpSheet(){
+  let g=document.getElementById('guide');if(!g){g=document.createElement('div');g.id='guide';document.body.appendChild(g)}
+  g.innerHTML=`<div class="gcard" role="dialog" aria-modal="true" aria-label="Aide"><div class="gpic">${ico('question')}</div><h2>${VN[CURV]}</h2><p>${HELP[CURV]||''}</p><div class="row"><button id="gp">Revoir le guide</button><button class="pri" id="gn">Compris</button></div></div>`;
+  document.getElementById('gp').onclick=()=>guide(0);document.getElementById('gn').onclick=()=>g.remove();g.onclick=e=>{if(e.target===g)g.remove()};
+}
 const GUIDE=[
-['Bienvenue !','Cette appli t’aide à réviser l’HGGSP à partir de tes propres cours. Commence par choisir ton <b>chapitre</b> dans la liste en haut : tout s’adapte (cartes, quiz, frise, combats…).','bulb'],
-['Réviser','<b>Cartes</b> : définitions, personnages, dates. <b>Quiz</b> : 10 questions. <b>Frise</b> : remettre des dates dans l’ordre. <b>Objectifs</b> : la fiche de ton prof. <b>Méthode</b> : dissertation et étude de documents.','scroll'],
+['Bienvenue !','Cette appli t’aide à réviser l’HGGSP à partir de tes propres cours. Commence par choisir ton <b>chapitre</b> dans la liste en haut à gauche : tout s’adapte (cartes, quiz, frise, combats…).','bulb'],
+['Réviser','Les onglets sont en bas de l’écran. <b>Réviser</b> regroupe les <b>Cartes</b> (définitions, personnages, dates), le <b>Quiz</b> (10 questions) et la <b>Frise</b> (remettre des dates dans l’ordre). <b>Méthode</b> : dissertation et étude de documents. Pendant un quiz, une frise ou un combat, l’écran passe en plein écran : la croix en haut permet de quitter.','scroll'],
 ['Gagner des XP','Chaque révision rapporte des XP et des pièces. Vise l’<b>objectif du jour</b> (100 XP) et garde ta <b>série de jours</b> d’affilée. Les cartes ratées rapportent aussi un peu : l’effort compte.','star'],
 ['Ton dragon','Avec les XP, ton dragon <b>monte de niveau</b> (points de talent à dépenser) et <b>change de forme</b> (nouvelles compétences de combat). Les pièces servent à la boutique.','crown'],
 ['Combattre','Une bonne réponse = une attaque. Réponds vite (<b>critique</b>), enchaîne (<b>combo</b>), vise la <b>faiblesse</b> de l’adversaire. Chaque chapitre a ses adversaires et son boss. Le <b>Miroir des erreurs</b> te fait retravailler tes erreurs.','sword'],
-['Suivre tes progrès','L’<b>Historique</b> montre ton activité et tes points faibles, les <b>Badges</b> tes trophées. Besoin d’aide ? Touche « Comment ça marche ? » en haut de chaque onglet, ou le bouton <b>?</b> pour revoir ce guide.','pin']];
+['Suivre tes progrès','L’onglet <b>Suivi</b> regroupe les <b>Objectifs</b> (la fiche de ton prof) et l’<b>Historique</b> (activité, points faibles, sauvegarde). Besoin d’aide ? Le bouton <b>?</b> en haut explique l’écran où tu es.','pin']];
 function guide(i){
   let g=document.getElementById('guide');if(!g){g=document.createElement('div');g.id='guide';document.body.appendChild(g)}
   if(i>=GUIDE.length||i<0){g.remove();S.guided=1;save();return}
@@ -1181,7 +1208,8 @@ function pickCard(){
 function cartes(){
   cur=pickCard();shown=false;
   const opt=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${k}"${v===k?' selected':''}>${l}</option>`).join('');
-  app.innerHTML=`<div class="bar"><select id="fp" aria-label="Partie"><option value="all">Toutes les parties</option>${opt(Object.fromEntries(Object.entries(P).filter(([k])=>CARDS.some(c=>inCh(c)&&c[0]===k))),F.p)}</select><select id="fc" aria-label="Type"><option value="all">Tous les types</option>${opt(C,F.c)}</select></div><div id="cz"></div>`;
+  const fon=F.p!=='all'||F.c!=='all';
+  app.innerHTML=`<details class="filt"${fon?' open':''}><summary>Filtrer les cartes${fon?' (actif)':''}</summary><div class="bar"><select id="fp" aria-label="Partie"><option value="all">Toutes les parties</option>${opt(Object.fromEntries(Object.entries(P).filter(([k])=>CARDS.some(c=>inCh(c)&&c[0]===k))),F.p)}</select><select id="fc" aria-label="Type"><option value="all">Tous les types</option>${opt(C,F.c)}</select></div></details><div id="cz"></div>`;
   document.getElementById('fp').onchange=e=>{F.p=e.target.value;cartes()};
   document.getElementById('fc').onchange=e=>{F.c=e.target.value;cartes()};
   drawCard();
@@ -1221,14 +1249,15 @@ function genQ(ch){
   });
   return shuffle(out).slice(0,10);
 }
-function quiz(){Q={list:genQ(),i:0,score:0,done:false,logged:false};drawQ()}
+function quiz(){focus(false);app.innerHTML=`<div class="intro"><span class="big">Quiz</span><p>10 questions sur ${S.ch==='all'?'tous les chapitres':T(CHS[S.ch])} : cours, définitions et dates.${S.best.quiz!=null?' Meilleur score : '+S.best.quiz+'/10.':''}</p><button class="pri" id="qs">Commencer</button></div>`;document.getElementById('qs').onclick=startQ}
+function startQ(){Q={list:genQ(),i:0,score:0,done:false,logged:false};drawQ()}
 function drawQ(){
   if(Q.i>=Q.list.length){
     if(!Q.logged){Q.logged=true;S.best.quiz=Math.max(S.best.quiz||0,Q.score);log({m:'q',s:Q.score});mark();if(Q.score>=8)award(30,'super quiz')}
     app.innerHTML=`<div class="flip" style="cursor:default"><div class="pic" style="--pc:var(--co)">${ico(Q.score>=8?'crown':Q.score>=5?'bulb':'gear')}</div><div class="fb"><span class="tag">Résultat</span><span class="big">${Q.score}/10</span><h2>${Q.score>=8?'Excellent, c’est maîtrisé.':Q.score>=5?'Bien, encore un tour pour consolider.':'Repasse par les cartes, puis retente.'}</h2></div></div><div class="row"><button data-go="dragon">Voir mon dragon</button><button class="pri" id="again">Nouveau quiz</button></div>`;
-    document.getElementById('again').onclick=quiz;app.querySelector('[data-go]').onclick=()=>go('dragon');return;
+    focus(false);document.getElementById('again').onclick=startQ;app.querySelector('[data-go]').onclick=()=>go('dragon');return;
   }
-  const q=Q.list[Q.i];
+  const q=Q.list[Q.i];focus(true,'Quiz',quiz);
   app.innerHTML=`<div class="prog"><i style="width:${Q.i*10}%"></i></div><p class="pb">Question ${Q.i+1} / 10 · score ${Q.score}</p>
   <p class="q">${T(q.q).replace(/\n/g,'<br>')}</p><div class="opts">${q.opts.map((o,k)=>`<button data-k="${k}">${T(o)}</button>`).join('')}</div><div id="ex"></div>`;
   app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
@@ -1236,7 +1265,7 @@ function drawQ(){
     const pick=q.opts[+b.dataset.k],ok=pick===q.good;if(ok){Q.score++;award(15)}
     app.querySelectorAll('.opts button').forEach(x=>{const v=q.opts[+x.dataset.k];if(v===q.good)x.classList.add('good');else if(x===b)x.classList.add('bad')});
     document.getElementById('ex').innerHTML=`<div class="expl"><b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${T(q.ex)}</div><div class="row"><span></span><button class="pri" id="nx">Suivant</button></div>`;
-    document.getElementById('nx').onclick=()=>{Q.i++;Q.done=false;drawQ()};
+    document.getElementById('nx').onclick=()=>{Q.i++;Q.done=false;drawQ()};document.getElementById('nx').scrollIntoView({block:'end',behavior:'smooth'});
   });
 }
 
@@ -1247,12 +1276,14 @@ function frise(){
   for(const e of shuffle(EVENTS.filter(e=>S.ch==='all'||e[4]===S.ch))){if(!seen.has(e[0])){seen.add(e[0]);pick.push(e)}if(pick.length===5)break}
   R={items:shuffle(pick),checked:false};drawF();
 }
+function friseIntro(){focus(false);app.innerHTML=`<div class="intro"><span class="big">Frise</span><p>Range 5 événements du plus ancien au plus récent en les faisant glisser.</p><button class="pri" id="fs">Commencer</button></div>`;document.getElementById('fs').onclick=frise;
+}
 function drawF(){
-  const sorted=R.items.slice().sort((a,b)=>a[0]-b[0]);
+  const sorted=R.items.slice().sort((a,b)=>a[0]-b[0]);focus(!R.checked,'Frise',friseIntro);
   app.innerHTML=`<p class="q">${R.checked?'Résultat :':'Fais glisser les événements pour les ranger, du plus ancien (en haut) au plus récent.'}</p>
   <div class="tl"><p class="end">Plus ancien</p><div id="tl">${R.items.map((e,i)=>`<div class="ev ${R.checked?(e===sorted[i]?'good':'bad'):''}" data-i="${i}" tabindex="0" aria-label="${T(e[1])}"><span class="ic">${ico(e[3])}</span><span>${T(e[1])}</span>${R.checked?`<span class="yr3">${fy(e[0])}</span>`:'<span class="grip" aria-hidden="true">⋮⋮</span>'}</div>`).join('')}</div><p class="end">Plus récent</p></div>
   ${R.checked?`<p class="pb">Bon ordre : ${sorted.map(e=>fy(e[0])).join(' → ')}</p>`:'<p class="pb">Au clavier : sélectionne un événement et utilise les flèches haut/bas.</p>'}
-  <div class="row"><button id="nf">Autres événements</button><button class="pri" id="ck">${R.checked?'Rejouer':'Vérifier'}</button></div>`;
+  <div class="row fend"><button id="nf">Autres événements</button><button class="pri" id="ck">${R.checked?'Rejouer':'Vérifier'}</button></div>`;
   document.getElementById('nf').onclick=frise;
   document.getElementById('ck').onclick=()=>{if(R.checked)frise();else{R.checked=true;const so=R.items.slice().sort((a,b)=>a[0]-b[0]);const g=R.items.filter((e,i)=>e===so[i]).length;log({m:'f',s:g,n:R.items.length});mark();if(g)award(g*6+(g===R.items.length?20:0),g===R.items.length?'frise parfaite':'');drawF()}};
   if(R.checked)return;
@@ -1403,7 +1434,8 @@ function fight(ch,i){
 function hearts(n,m){return Array.from({length:m},(_,k)=>`<span class="hrt ${k<n?'':'off'}">${ico('heart')}</span>`).join('')}
 function drawB(){
   const s=stageOf(S.xp),e=B.e,q=B.q;
-  if(B.hp<=0||B.me<=0)return endB();
+  if(B.hp<=0||B.me<=0){focus(false);return endB()}
+  focus(true,e.n,combats);
   const sc=B.ch==='t2a1'?null:SC[B.err?'monde':ARB[B.ch]];
   const ab=B.ch==='t2a1'?(B.i===7||B.i===4?'bg-nuit':B.i>=5?'bg-steppe':'bg-istanbul'):null;
   app.innerHTML=`<div class="arena" id="ar">${sc?`<svg class="abg" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sc}</svg>`:`<svg class="abg" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bgSVG(B.err?'bg-cristal':ab)}</svg>`}
@@ -1411,18 +1443,17 @@ function drawB(){
    <div class="side foe" id="foe">${enSVG(e)}</div>
   </div>
   <div class="bars"><div><div class="hp" id="hp">${hearts(B.me,B.max)}</div><span class="tagx" id="cb">${B.combo>=2?'Combo ×'+B.combo:''}</span>${B.shield?'<span class="tagx">Bouclier actif</span>':''}${B.triple?'<span class="tagx">Tempête prête</span>':''}</div><div class="fr"><b class="fn">${T(e.n)}</b><div class="hpb"><i id="hpi" style="width:${B.hp/e.hp*100}%"></i></div><small id="hpt">${B.hp} / ${e.hp} PV</small>${e.w?`<small>Faiblesse : ${WL[e.w]}</small>`:''}</div></div>
+  <div class="acts">${SK.map(k=>`<button class="skb" data-s="${k.id}" ${s<k.st||B.used[k.id]||B.done?'disabled':''} title="${T(k.d)}">${T(k.n)}</button>`).join('')}
+   <button class="skb it" data-i="potion" ${!(S.inv.potion>0)||B.me>=B.max||B.done?'disabled':''}>Potion (${S.inv.potion||0})</button>
+   <button class="skb it" data-i="recharge" ${!(S.inv.recharge>0)||!Object.keys(B.used).length||B.done?'disabled':''}>Recharge (${S.inv.recharge||0})</button></div>
   ${B.msg?`<p class="pb" role="status">${T(B.msg)}</p>`:''}
   <p class="q">${q.ty&&e.w===q.ty?'<span class="wk">Faiblesse !</span> ':''}${T(q.q).replace(/\n/g,'<br>')}</p>
   <div class="opts">${q.opts.map((o,k)=>B.hide.includes(k)?'':`<button data-k="${k}">${T(o)}</button>`).join('')}</div>
   <div id="ex"></div>
-  <div class="acts">${SK.map(k=>`<button class="skb" data-s="${k.id}" ${s<k.st||B.used[k.id]||B.done?'disabled':''} title="${T(k.d)}">${T(k.n)}</button>`).join('')}
-   <button class="skb it" data-i="potion" ${!(S.inv.potion>0)||B.me>=B.max||B.done?'disabled':''}>Potion (${S.inv.potion||0})</button>
-   <button class="skb it" data-i="recharge" ${!(S.inv.recharge>0)||!Object.keys(B.used).length||B.done?'disabled':''}>Recharge (${S.inv.recharge||0})</button>
-   <button class="skb" id="flee">Fuir</button></div>`;
+`;
   app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>skill(b.dataset.s));
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>item(b.dataset.i));
-  document.getElementById('flee').onclick=combats;
 }
 function skill(id){
   B.used[id]=1;
@@ -1457,6 +1488,7 @@ function answer(k,btn){
     const tk=B;fx('slash');setTimeout(()=>{if(B!==tk)return;fx('dmg','−'+B.e.dmg+' ♥','me');const ar=document.getElementById('ar');if(ar){ar.classList.remove('hurt');void ar.offsetWidth;ar.classList.add('hurt')}const h=document.getElementById('hp');if(h)h.innerHTML=hearts(B.me,B.max);const c=document.getElementById('cb');if(c)c.textContent=''},200)}
   app.querySelectorAll('.skb').forEach(x=>x.disabled=true);
   document.getElementById('ex').innerHTML=`<div class="expl"><b>${T(line)}</b> ${T(q.ex)}</div><div class="row"><span></span><button class="pri" id="nx">Continuer</button></div>`;
+  document.getElementById('nx').scrollIntoView({block:'end',behavior:'smooth'});
   document.getElementById('nx').onclick=()=>{B.q=nextQ();B.hide=[];B.done=false;B.msg='';B.t0=Date.now();drawB()};
 }
 function endB(){
@@ -1624,12 +1656,23 @@ function mBar(){
   document.getElementById('sv').onclick=()=>{log({m:'g',s:tot,ty:MG.t});mark();toast('Note enregistrée : '+String(tot).replace('.',',')+'/20',1);MG.v={};mBar()};
 }
 
-const V={dragon,combats,cartes,quiz,frise,objectifs,methode,historique};
-function go(v){document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));helpBox(v);V[v]();window.scrollTo(0,0)}
+const V={dragon,combats,cartes,quiz,frise:friseIntro,objectifs,methode,historique};
+const GRP={dragon:'dragon',combats:'combats',cartes:'reviser',quiz:'reviser',frise:'reviser',methode:'methode',objectifs:'suivi',historique:'suivi'};
+const SUBS={reviser:[['cartes','Cartes'],['quiz','Quiz'],['frise','Frise']],suivi:[['objectifs','Objectifs'],['historique','Historique']]};
+let LAST={reviser:'cartes',suivi:'objectifs'},CURV='dragon',FX=null;
+function focus(on,label,onX){document.body.classList.toggle('focus',!!on);FX=on?onX:null;if(on){document.getElementById('fl1').textContent=label||'';window.scrollTo(0,0)}}
+document.getElementById('fx').onclick=()=>{const f=FX;focus(false);if(f)f()};
+function go(v){
+  if(SUBS[v])v=LAST[v];const g=GRP[v];if(SUBS[g])LAST[g]=v;CURV=v;focus(false);
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===g));
+  document.getElementById('subnav').innerHTML=(SUBS[g]||[]).map(([k,l])=>`<button role="tab" data-s="${k}" aria-selected="${k===v}">${l}</button>`).join('');
+  document.querySelectorAll('#subnav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+  document.getElementById('stats').style.display=g==='suivi'?'':'none';
+  V[v]();window.scrollTo(0,0)}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 const chs=document.getElementById('chs');chs.innerHTML=CHORD.map(k=>[k,CHS[k]]).map(([k,l])=>`<option value="${k}"${S.ch===k?' selected':''}>${T(l)}</option>`).join('');
 const sub=()=>{document.getElementById('chsub').textContent=S.ch==='all'?'Tous les chapitres':CHS[S.ch]};sub();
-chs.onchange=()=>{S.ch=chs.value;sub();F={p:'all',c:'all'};QP=[];QPch=null;save();stats();const cur=document.querySelector('#tabs button[aria-selected=true]');go(cur?cur.dataset.v:'cartes')};
+chs.onchange=()=>{S.ch=chs.value;sub();F={p:'all',c:'all'};QP=[];QPch=null;save();stats();go(CURV)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 skin();stats();go('dragon');if(!S.guided)guide(0);
 }
