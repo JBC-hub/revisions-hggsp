@@ -1,5 +1,5 @@
-const C='hggsp-v3';
-const FILES=['./','./index.html','./manifest.webmanifest','./img/drake1.webp','./img/drake2.webp','./img/drake3.webp','./img/drake4.webp','./icon-192.png','./apple-touch-icon.png'];
+const C='hggsp-v4';
+const FILES=['./','./index.html','./manifest.webmanifest','./img/drake1.webp','./img/drake2.webp','./img/drake3.webp','./img/drake4.webp','./img/egg.webp','./icon-192.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
