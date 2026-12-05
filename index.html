@@ -32,6 +32,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.ev:focus-visible{
 select,input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
 .wrap{max-width:680px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#upd{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:16px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3)}#upd button{background:var(--tu);color:#fff;border:0;min-height:40px}body.focus #upd{bottom:calc(12px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -1674,6 +1675,9 @@ const chs=document.getElementById('chs');chs.innerHTML=CHORD.map(k=>[k,CHS[k]]).
 const sub=()=>{document.getElementById('chsub').textContent=S.ch==='all'?'Tous les chapitres':CHS[S.ch]};sub();
 chs.onchange=()=>{S.ch=chs.value;sub();F={p:'all',c:'all'};QP=[];QPch=null;save();stats();go(CURV)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const BUILD='20261205174328';
+function checkUpd(){fetch('./index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&!document.getElementById('upd')){const d=document.createElement('div');d.id='upd';d.innerHTML='<span>Nouvelle version disponible</span><button>Mettre à jour</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpd()});setTimeout(checkUpd,3000);
 skin();stats();go('dragon');if(!S.guided)guide(0);
 }
 </script>
